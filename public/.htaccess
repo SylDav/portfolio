@@ -1,0 +1,18 @@
+# Cache navigateur
+# - Pages HTML, CV, sitemap, robots : revalidés à chaque visite (réponse 304 si inchangés)
+# - Fichiers /_astro/ : nom unique à chaque build, donc cache long et immuable
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|pdf|xml|txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # Pages servies sans extension (/, /rgpd/, /mentions-legales/)
+  <If "%{REQUEST_URI} =~ m#/$#">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </If>
+
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
