@@ -12,6 +12,7 @@ const {
   description, 
   tech, 
   link, 
+  demo,
   github, 
   image = "/images/project-placeholder.jpg" 
 } = Astro.props;
@@ -70,6 +71,17 @@ const optimizedImage = imageMap[image] || "/images/project-placeholder.jpg";
           aria-label={`Voir le projet ${title}`}
         >
           Voir le projet
+        </a>
+      )}
+      {demo && (
+        <a 
+          href={demo} 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="inline-flex items-center px-4 py-2 border border-border rounded-lg hover:bg-card transition-colors text-sm"
+          aria-label={`Voir la présentation de ${title}`}
+        >
+          Présentation
         </a>
       )}
       {github && (
