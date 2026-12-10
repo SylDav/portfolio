@@ -4,6 +4,21 @@ import SectionTitle from "./SectionTitle.astro";
 
 const experiences = [
   {
+    company: "Eurosoft Plus",
+    position: "Analyste Développeur SAP / ABAP",
+    duration: "Févr. 2026 - Juin 2026",
+    location: "Forbach, France",
+    type: "CDI",
+    description: "Découverte de l'écosystème SAP (module EH&S) en partant de zéro : montée en compétences en autonomie et développement de programmes de contrôle et de mise à jour de données pour un client.",
+    achievements: [
+      "Programmes ABAP d'import Excel avec contrôle des données (format, doublons), mode test et mise à jour SAP, code découpé et testé unitairement",
+      "R&D sur la stack web SAP (Fiori/UI5, RAP, CDS, OData) présentée aux responsables techniques",
+      "Étude de la migration d'API SOAP vers OData (v2/v4) avec le client et des équipes anglophones",
+      "Co-création d'un serveur MCP connectant un assistant IA aux bases SAP, toujours utilisé en interne"
+    ],
+    technologies: ["ABAP", "SAP EH&S", "OData", "RAP", "Fiori/UI5", "CDS", "IA / MCP"]
+  },
+  {
     company: "Global Courtage",
     position: "Développeur Web full-stack",
     duration: "2022 - 2025",
@@ -11,6 +26,7 @@ const experiences = [
     type: "CDI",
     description: "Développement et maintenance de plateforme CRM pour courtiers immobiliers. Architecture microservices et optimisation des performances.",
     achievements: [
+      "Montée en compétences sur Laravel à l'arrivée, devenu ma stack principale pendant 3 ans",
       "Architecture et développement API REST complète de l'application",
       "Module de facturation avec génération PDF",
       "Connexions API externes : Assurea (assurances) et YouSign (signature électronique)",
@@ -59,24 +75,19 @@ const experiences = [
       subtitle="5 ans d'expérience en développement web avec focus sur la qualité et l'impact"
     />
     
-    <!-- Expertise highlights -->
+    <!-- Qualités clés -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 max-w-4xl mx-auto">
-      <div class="text-center">
-        <div class="text-2xl font-bold text-accent mb-1">5</div>
-        <div class="text-muted text-sm">Ans d'expérience</div>
-      </div>
-      <div class="text-center">
-        <div class="text-2xl font-bold text-accent mb-1">200+</div>
-        <div class="text-muted text-sm">Courtiers immobiliers</div>
-      </div>
-      <div class="text-center">
-        <div class="text-2xl font-bold text-accent mb-1">5+</div>
-        <div class="text-muted text-sm">API intégrées</div>
-      </div>
-      <div class="text-center">
-        <div class="text-2xl font-bold text-accent mb-1">100%</div>
-        <div class="text-muted text-sm">Tests E2E</div>
-      </div>
+      {[
+        { quality: "Adaptabilité", proof: "5 entreprises, 4 secteurs" },
+        { quality: "Soif d'apprendre", proof: "Laravel et SAP, appris en poste" },
+        { quality: "Autonomie", proof: "Projets menés de A à Z" },
+        { quality: "Polyvalence", proof: "Back, front, API et tests" },
+      ].map(({ quality, proof }) => (
+        <div class="text-center">
+          <div class="text-lg font-bold text-accent mb-1">{quality}</div>
+          <div class="text-muted text-sm">{proof}</div>
+        </div>
+      ))}
     </div>
   </div>
 
